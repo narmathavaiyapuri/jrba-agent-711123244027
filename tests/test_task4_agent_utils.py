@@ -18,3 +18,12 @@ def test_trim_history_preserves_system_message():
     result = agent_utils.trim_history(messages, 2)
     assert result[0] == messages[0]
     assert len(result) == 2
+
+
+def test_should_stop_handles_missing_tool_calls():
+    assert agent_utils.should_stop(1, 6, {}) is True
+
+
+def test_should_stop_at_max_steps_boundary():
+    response = {"tool_calls": [{"name": "get_order", "arguments": {}}]}
+    assert agent_utils.should_stop(6, 6, response) is True
