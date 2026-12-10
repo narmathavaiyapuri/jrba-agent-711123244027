@@ -39,3 +39,9 @@ def test_repeated_call_requires_same_name_and_arguments():
 
 def test_estimate_tokens_rounds_up():
     assert agent_utils.estimate_tokens("12345") == 2
+
+
+def test_redact_phone_handles_underscore_adjacent_number():
+    text = "customer_9876543210_id"
+    result = agent_utils.redact_phone(text)
+    assert "9876543210" not in result
