@@ -51,7 +51,7 @@ def is_repeated_call(previous, current):
 def estimate_tokens(text):
     """Rough token count used for cost limits:
     number of characters / 4, rounded UP. Empty text is 0."""
-    return len(text) // 4
+    return (len(text) + 3) // 4
 
 
 def redact_phone(text):
