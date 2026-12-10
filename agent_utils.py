@@ -57,4 +57,4 @@ def estimate_tokens(text):
 def redact_phone(text):
     """Hide 10-digit Indian mobile numbers (first digit 6-9) except the
     last 4 digits: 9876543210 -> XXXXXX3210."""
-    return re.sub(r"\b[6-9]\d{9}\b", lambda m: "XXXXXX" + m.group(0)[-4:], text)
+    return re.sub(r"(?<!\d)[6-9]\d{9}(?!\d)", lambda m: "XXXXXX" + m.group(0)[-4:], text)
