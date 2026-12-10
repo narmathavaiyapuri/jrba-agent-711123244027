@@ -35,3 +35,7 @@ def test_repeated_call_requires_same_name_and_arguments():
     previous = {"name": "get_order", "arguments": {"order_id": "KTS1004"}}
     current = {"name": "get_order", "arguments": {"order_id": "KTS2005"}}
     assert agent_utils.is_repeated_call(previous, current) is False
+
+
+def test_estimate_tokens_rounds_up():
+    assert agent_utils.estimate_tokens("12345") == 2
