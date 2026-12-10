@@ -22,7 +22,9 @@ def trim_history(messages, max_messages):
     messages - max_messages in total."""
     if max_messages <= 0:
         return []
-    if not messages or messages[0].get("role") != "system":
+    if not messages or max_messages >= len(messages):
+        return messages
+    if messages[0].get("role") != "system":
         return messages[-max_messages:]
     if max_messages == 1:
         return messages[:1]
