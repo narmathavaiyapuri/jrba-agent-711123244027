@@ -1082,7 +1082,7 @@ class TestRunEvals:
         from evals import main as evals_main
         # Run against the real eval_cases.json
         monkeypatch.chdir(
-            "/home/narmatha-v/ai_agent/jrba-agent-711123244027"
+            os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         )
         code = evals_main([])
         assert code == 0
@@ -1094,7 +1094,7 @@ class TestRunEvals:
     def test_evals_cli_no_guardrails(self, monkeypatch, capsys):
         from evals import main as evals_main
         monkeypatch.chdir(
-            "/home/narmatha-v/ai_agent/jrba-agent-711123244027"
+            os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         )
         code = evals_main(["--no-guardrails"])
         assert code == 0
