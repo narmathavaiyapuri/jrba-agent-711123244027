@@ -10,7 +10,7 @@ def parse_tool_call(text):
     (it may be inside ```json fences).
     Return (name, arguments), or None if the text has no JSON object."""
     start = text.find("{")
-    end = text.find("}")
+    end = text.rfind("}")
     if start == -1 or end == -1:
         return None
     data = json.loads(text[start:end + 1])
