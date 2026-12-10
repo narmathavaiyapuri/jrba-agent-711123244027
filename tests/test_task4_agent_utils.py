@@ -27,3 +27,11 @@ def test_should_stop_handles_missing_tool_calls():
 def test_should_stop_at_max_steps_boundary():
     response = {"tool_calls": [{"name": "get_order", "arguments": {}}]}
     assert agent_utils.should_stop(6, 6, response) is True
+
+
+
+
+def test_repeated_call_requires_same_name_and_arguments():
+    previous = {"name": "get_order", "arguments": {"order_id": "KTS1004"}}
+    current = {"name": "get_order", "arguments": {"order_id": "KTS2005"}}
+    assert agent_utils.is_repeated_call(previous, current) is False
