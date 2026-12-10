@@ -1,0 +1,7 @@
+Task,AI Prompt / Assistance,Verification / Outcome
+Task 1 - RAG,"Help structure a customer-support RAG system using policy documents and BM25 retrieval.","Checked retrieval implementation and policy document search."
+Task 1 - Tools,"Help design tools for order lookup, delivery checking, policy search and refund processing.","Reviewed tool definitions and their expected outputs."
+Task 2 - Agent,"Help implement a plan-tool-observe agent loop with conversation history.","Ran agent tests and checked multi-turn behaviour."
+Task 3 - Guardrails,"Identify security checks needed for customer verification, order ownership and refund integrity.","Reviewed guardrail logic and evaluation results."
+Task 4 - Debugging,"Help investigate nested JSON parsing, history trimming, repeated tool calls and token estimation bugs.","Added regression tests and verified fixes using pytest."
+Task 4 - CI,"Help make evaluation tests platform-independent for GitHub Actions.","Local tests passed: 176; latest GitHub Actions run succeeded."

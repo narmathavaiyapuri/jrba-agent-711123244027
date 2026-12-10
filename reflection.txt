@@ -1,0 +1,3 @@
+1. AI assistance helped me understand agent workflows, retrieval, guardrails and debugging more effectively.
+2. Testing was important because it exposed issues that were not obvious during implementation.
+3. I learned to verify AI-assisted changes using automated tests and GitHub Actions instead of blindly trusting generated suggestions.
